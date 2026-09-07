@@ -65,6 +65,9 @@ importers:
       mapbox-gl:
         specifier: ^3.30.0
         version: 3.30.0
+      morphicons:
+        specifier: 1.7.1
+        version: 1.7.1(react@19.2.8)(svelte@5.57.0(@typescript-eslint/types@8.69.0))
       socket.io-client:
         specifier: ^4.8.1
         version: 4.8.3
@@ -162,9 +165,6 @@ importers:
       globals:
         specifier: ^17.12.0
         version: 17.12.0
-      morphicons:
-        specifier: 1.7.1
-        version: 1.7.1(react@19.2.8)(svelte@5.57.0(@typescript-eslint/types@8.69.0))
       playwright:
         specifier: ^1.63.0
         version: 1.63.0

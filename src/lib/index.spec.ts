@@ -10,6 +10,7 @@ const componentExports = [
 	'Drawer',
 	'Editor',
 	'FileUploader',
+	'FlipIcon',
 	'ImagesUploader',
 	'ImagesUploaderItem',
 	'InputField',

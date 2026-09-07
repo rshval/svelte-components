@@ -22,6 +22,7 @@ export { default as Popup } from './components/Popup.svelte';
 export { default as BreadCrumbs } from './components/BreadCrumbs.svelte';
 export { default as Timer } from './components/Timer.svelte';
 export { default as Toast } from './components/Toast.svelte';
+export { default as FlipIcon } from './components/FlipIcon.svelte';
 export { QrScanner, createQrScanner, parseQrPayload } from './components/qr/index.js';
 export type {
 	CreateQrScannerOptions,

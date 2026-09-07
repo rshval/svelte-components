@@ -106,7 +106,6 @@
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-svelte": "^3.23.0",
 		"globals": "^17.12.0",
-		"morphicons": "1.7.1",
 		"playwright": "^1.63.0",
 		"prettier": "^3.9.6",
 		"prettier-plugin-svelte": "^4.1.1",
@@ -143,6 +142,7 @@
 		"html-to-image": "^1.11.13",
 		"libphonenumber-js": "^1.13.12",
 		"mapbox-gl": "^3.30.0",
+		"morphicons": "1.7.1",
 		"socket.io-client": "^4.8.1",
 		"svelte-gestures": "^5.2.2",
 		"uniqolor": "^1.1.1"

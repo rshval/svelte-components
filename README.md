@@ -4,7 +4,7 @@ Reusable UI library for Svelte 5.
 
 Package includes:
 
-- base UI components (`Button`, `InputField`, `Select`, `Modal`, `Toast`, `Alert`);
+- base UI components (`Button`, `InputField`, `Select`, `Modal`, `Toast`, `Alert`, `FlipIcon`);
 - composite components (`Table`, `TableStack`, `InputPhone`, `Drawer`, `Notifications`, `SwipeNavigation`);
 - map components built on `mapbox-gl`;
 - helpers and plugins (`api`, `geoserviceApi`, `storage*`, `createApiClient`, `createSocketClient`, `createSocketIoConnectionConfig`);
@@ -572,6 +572,40 @@ Use-case: binary flags in filters/settings.
 />
 ```
 
+#### FlipIcon
+
+Use-case: animated transitions between two SVG icon components, for example menu/close,
+light/dark mode, or sort direction buttons.
+
+| Type     | Fields                                                           |
+| -------- | ---------------------------------------------------------------- |
+| Props    | `from`, `to`, `active`, `size`, `strokeWidth`, `class`, `spring` |
+| Events   | none                                                             |
+| Bindings | none                                                             |
+
+`from` and `to` must be Svelte icon components that render an `<svg>`. On SSR and the first
+client paint, `FlipIcon` renders the plain `from` / `to` icon, then switches to `MorphIcon`
+after hydration.
+
+```svelte
+<script lang="ts">
+	import { FlipIcon } from '@rshval/svelte-components';
+	import { IconMenu2, IconX } from '@tabler/icons-svelte-runes';
+
+	let open = $state(false);
+</script>
+
+<button
+	type="button"
+	class="btn btn-square"
+	aria-expanded={open}
+	aria-label={open ? 'Close menu' : 'Open menu'}
+	onclick={() => (open = !open)}
+>
+	<FlipIcon from={IconMenu2} to={IconX} active={open} />
+</button>
+```
+
 #### Select
 
 Use-case: selecting a value from options.
@@ -747,6 +781,7 @@ Export: `clickOutside`.
 - `SwipeNavigation`
 - `BackButton`
 - `Switch`
+- `FlipIcon`
 - `Select`
 - `Toast`
 - `Loader`
@@ -778,7 +813,7 @@ Export: `clickOutside`.
 
 Main export groups from `src/lib/index.ts`:
 
-- Components: `Button`, `Badge`, `InputField`, `Textarea`, `Editor`, `Select`, `Loader`, `Modal`, `Switch`, `Alert`, `Popup`, `BreadCrumbs`, `Timer`, `Toast`;
+- Components: `Button`, `Badge`, `InputField`, `Textarea`, `Editor`, `Select`, `Loader`, `Modal`, `Switch`, `FlipIcon`, `Alert`, `Popup`, `BreadCrumbs`, `Timer`, `Toast`;
 - Complex components: `InputPhone`, `Notifications`, `Notification`, `Table`, `TableStack`, `Theme`, `ThemeButton`, `Drawer`, `SwipeNavigation`, `BackButton`;
 - Navigation helpers: `appGoto`, `registerAppNavigator`, `SWIPE_NAVIGATION_CONTEXT`, `SwipeNavigationApi`;
 - Map: `Map`, `MapComponent`, `UiMap*`, `getGeolocation`, mapbox event types;

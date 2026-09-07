@@ -20,6 +20,9 @@ import TableFilters from './table/TableFilters.svelte';
 import TablePagination from './table/TablePagination.svelte';
 import TableStack from './table/TableStack.svelte';
 import TableStackFixture from './table/TableStack.test.svelte';
+import FlipIcon from './FlipIcon.svelte';
+import FlipIconFrom from './FlipIconFrom.test.svelte';
+import FlipIconTo from './FlipIconTo.test.svelte';
 
 afterEach(() => {
 	cleanup();
@@ -67,6 +70,28 @@ describe('Switch component', () => {
 		const checkbox = screen.getByRole('checkbox');
 		expect(checkbox).toBeChecked();
 		expect(checkbox).toHaveClass('toggle', 'toggle-primary', 'my-switch');
+	});
+});
+
+describe('FlipIcon component', () => {
+	it('renders the fallback icon before morphing is initialized', () => {
+		const { container } = render(FlipIcon, {
+			props: {
+				from: FlipIconFrom,
+				to: FlipIconTo,
+				size: 32,
+				strokeWidth: 3,
+				class: 'flip-test'
+			}
+		});
+
+		const visibleIcon = container.querySelector('svg[data-testid="from-icon"]');
+
+		expect(visibleIcon).toBeInTheDocument();
+		expect(visibleIcon).toHaveAttribute('width', '32');
+		expect(visibleIcon).toHaveAttribute('height', '32');
+		expect(visibleIcon).toHaveAttribute('stroke-width', '3');
+		expect(visibleIcon).toHaveClass('flip-test');
 	});
 });
 
