@@ -276,8 +276,10 @@ describe('Timer component', () => {
 		const minutes = document.querySelector('.timer .minutes');
 		const seconds = document.querySelector('.timer .seconds');
 
-		expect(minutes).toHaveTextContent(/^\d{2}$/);
-		expect(seconds).toHaveTextContent(/^:\d{2}$/);
+		expect(minutes).not.toBeNull();
+		expect(seconds).not.toBeNull();
+		expect(minutes?.textContent).toMatch(/^\d{2}$/);
+		expect(seconds?.textContent).toMatch(/^:\d{2}$/);
 	});
 });
 
