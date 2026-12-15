@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.4.10
+
+### Patch Changes
+
+- c08a236: Fix Mapbox CSP worker loading in Vite consumers.
+- 366791e: fix: align editor bubble menu options and socket spec typing
+
+  - replaced deprecated `tippyOptions` with `options` in `Editor` bubble menu config for current TipTap API
+  - fixed `create-socket-client.spec.ts` narrowing so websocket mock assertions are properly typed
+
+- 17c0231: fix(modal): migrate internals to snippet/render API for Svelte 5 build compatibility
+
+  - removed mixed `<slot>` + `{@render}` usage in `Modal.svelte` to prevent `slot_snippet_conflict`
+  - kept `children` / `buttons` snippet API and default actions fallback unchanged
+  - documented migration example from legacy slot syntax to snippet syntax in README
+
+- d73fb48: Add shared table empty-state and compact filter options, and switch Mapbox to the CSP worker bundle.
+- 293231a: Declare SvelteKit 3.5.2+ support while retaining SvelteKit 2.70.2 compatibility.
+- 17c0231: fix(table-filters): migrate to snippet/render API only
+
+  - removed remaining `<slot>` markup from `TableFilters.svelte`
+  - kept `actions` and `children` snippet composition API intact
+  - documented migration from legacy `slot="actions"` syntax in README
+
 All notable changes to this project are documented in this file.
 
 ## 1.3.4 - 2026-03-28
