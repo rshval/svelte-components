@@ -1,17 +1,17 @@
 <script lang="ts">
-	import api from '$lib/plugins/api.js';
+	import api from '#lib/plugins/api.js';
 	import IconCamera from '@tabler/icons-svelte-runes/icons/camera';
 	import ImagesUploaderItem from './ImagesUploaderItem.svelte';
 	import { tick } from 'svelte';
 	import delay from 'delay';
-	import Loader from '$lib/components/Loader.svelte';
+	import Loader from '#lib/components/Loader.svelte';
 	import {
 		DEFAULT_IMAGE_ACCEPT,
 		FILE_VALIDATION_ERROR_MESSAGES,
 		FILE_VALIDATION_ERROR_CODES,
 		normalizeAccept,
 		validateFileByRules
-	} from '$lib/helpers/file-validation.js';
+	} from '#lib/helpers/file-validation.js';
 	import {
 		createUploadFormData,
 		extractUploadedImages,

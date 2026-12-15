@@ -13,7 +13,7 @@ import type {
 	TelInputOptions
 } from '../types/index.js';
 import { examplePhoneNumbers } from '../assets/index.js';
-import { isObject } from '$lib/helpers/functions.js';
+import { isObject } from '#lib/helpers/functions.js';
 
 export const capitalize = (str: string) => {
 	if (!str) return '';

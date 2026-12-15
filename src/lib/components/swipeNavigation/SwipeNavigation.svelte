@@ -1,33 +1,31 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import { goto } from '$app/navigation';
+	/* eslint-disable svelte/no-dom-manipulating -- Swipe transitions intentionally animate captured DOM layers directly. */
+	import { browser } from '$app/env';
 	import { onMount, setContext, tick, type Snippet } from 'svelte';
 	import { usePan, type GestureCustomEvent } from 'svelte-gestures';
 	import { toBlob } from 'html-to-image';
 
-	import { registerAppNavigator } from './navigation.js';
+	import { navigateWithKitOptions, registerAppNavigator } from './navigation.js';
 
 	import { SWIPE_NAVIGATION_CONTEXT, type SwipeNavigationApi } from './context.js';
 
 	function defaultNavigate(url: string) {
-		return goto(url, {
-			replaceState: true,
-			noScroll: true,
-			keepFocus: true
-		});
+		return navigateWithKitOptions(url);
 	}
+
+	type Props = {
+		children: Snippet;
+		enabled?: boolean;
+		isRouteEnabled?: (pathname: string) => boolean;
+		navigate?: (url: string) => Promise<void> | void;
+	};
 
 	let {
 		children,
 		enabled = true,
 		isRouteEnabled = () => true,
 		navigate = defaultNavigate
-	} = $props<{
-		children: Snippet;
-		enabled?: boolean;
-		isRouteEnabled?: (pathname: string) => boolean;
-		navigate?: (url: string) => Promise<void> | void;
-	}>();
+	}: Props = $props();
 
 	let livePage: HTMLDivElement;
 	let previousLayer: HTMLDivElement;
@@ -109,7 +107,6 @@
 	 */
 	let forwardAnimating = false;
 	let forwardToken = 0;
-	let gestureInterruptedForward = false;
 	let gestureBaseX = 0;
 
 	/* =========================================================
@@ -505,7 +502,6 @@
 
 		animating = true;
 		forwardAnimating = true;
-		gestureInterruptedForward = false;
 
 		const token = ++forwardToken;
 
@@ -637,7 +633,6 @@
 			scrollY: target.scrollY
 		};
 
-		gestureInterruptedForward = false;
 		forwardAnimating = false;
 		animating = false;
 
@@ -711,7 +706,6 @@
 		gestureCandidate = true;
 		gestureActive = false;
 		gestureTarget = target;
-		gestureInterruptedForward = false;
 
 		startX = pointer.clientX;
 		currentX = 0;
@@ -756,7 +750,6 @@
 				forwardToken++;
 				forwardAnimating = false;
 				animating = false;
-				gestureInterruptedForward = true;
 
 				livePage.style.transition = 'none';
 				livePage.style.transform = `translate3d(${gestureBaseX}px,0,0)`;
@@ -813,7 +806,6 @@
 		if (currentX <= 0) {
 			hidePrevious();
 			resetLive();
-			gestureInterruptedForward = false;
 			return;
 		}
 
@@ -871,7 +863,6 @@
 			forwardToken++;
 			forwardAnimating = false;
 			animating = false;
-			gestureInterruptedForward = true;
 
 			livePage.style.transition = 'none';
 			livePage.style.transform = `translate3d(${Math.max(0, getTranslateX(livePage))}px,0,0)`;
@@ -962,7 +953,6 @@
 		hidePrevious();
 		resetLive();
 
-		gestureInterruptedForward = false;
 		forwardAnimating = false;
 		animating = false;
 
@@ -989,7 +979,6 @@
 		gestureCandidate = false;
 		gestureActive = false;
 		gestureTarget = null;
-		gestureInterruptedForward = false;
 		forwardAnimating = false;
 		animating = false;
 

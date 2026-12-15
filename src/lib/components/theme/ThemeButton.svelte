@@ -5,7 +5,7 @@
 	import IconMoon from '@tabler/icons-svelte-runes/icons/moon';
 	import IconSunMoon from '@tabler/icons-svelte-runes/icons/sun-moon';
 	import { fade } from 'svelte/transition';
-	import { animationDuration } from '$lib/constants.js';
+	import { animationDuration } from '#lib/constants.js';
 
 	let {
 		size = 24,

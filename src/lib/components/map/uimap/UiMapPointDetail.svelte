@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { clickOutside } from '$lib/helpers/events.js';
-	import Popup from '$lib/components/Popup.svelte';
+	import { clickOutside } from '#lib/helpers/events.js';
+	import Popup from '#lib/components/Popup.svelte';
 
 	let {
 		children,

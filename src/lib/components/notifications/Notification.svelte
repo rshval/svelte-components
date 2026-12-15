@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition';
-	import { animationDelay, animationDuration } from '$lib/constants.js';
+	import { animationDelay, animationDuration } from '#lib/constants.js';
 	import type { NotificationType } from './notifications.js';
 
 	let {

@@ -11,7 +11,7 @@
 	import IconH3 from '@tabler/icons-svelte-runes/icons/h-3';
 	import IconPilcrow from '@tabler/icons-svelte-runes/icons/pilcrow';
 	import IconList from '@tabler/icons-svelte-runes/icons/list';
-	import Button from '$lib/components/Button.svelte';
+	import Button from '#lib/components/Button.svelte';
 
 	let {
 		value = $bindable(),

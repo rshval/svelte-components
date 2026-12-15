@@ -4,7 +4,7 @@
 	import { fade } from 'svelte/transition';
 	import { onMount, onDestroy, type Snippet } from 'svelte';
 	import type { LngLatLike, Map } from 'mapbox-gl';
-	import { animationDuration } from '$lib/constants.js';
+	import { animationDuration } from '#lib/constants.js';
 
 	let {
 		bgOne = 'bg-accent',

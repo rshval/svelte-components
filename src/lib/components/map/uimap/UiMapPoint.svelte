@@ -2,9 +2,9 @@
 	import type { LngLatLike, Map } from 'mapbox-gl';
 	import { onMount, onDestroy } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import { clickOutside } from '$lib/helpers/events.js';
+	import { clickOutside } from '#lib/helpers/events.js';
 	import UiMapPointDetail from './UiMapPointDetail.svelte';
-	import { animationDuration } from '$lib/constants.js';
+	import { animationDuration } from '#lib/constants.js';
 	import { mapPitchValue } from '../map-values.store.js';
 
 	let {

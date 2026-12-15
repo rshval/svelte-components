@@ -15,7 +15,7 @@
 //    Area codes
 // ]
 
-import type { Country, CountryCode } from '$lib//components/input/phone/types/index.js';
+import type { Country, CountryCode } from '#lib//components/input/phone/types/index.js';
 
 const allCountries = [
 	['Afghanistan (‫افغانستان‬‎)', 'af', '93'],

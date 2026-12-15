@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { clickOutside } from '$lib/helpers/events.js';
-	import createPopperAction from '$lib/helpers/usePopper.js';
-	import { createId } from '$lib/helpers/id.js';
+	import { clickOutside } from '#lib/helpers/events.js';
+	import createPopperAction from '#lib/helpers/usePopper.js';
+	import { createId } from '#lib/helpers/id.js';
 
 	let {
 		children,

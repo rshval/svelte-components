@@ -2,7 +2,7 @@
 	import type { Map } from 'mapbox-gl';
 
 	import { distance } from '@turf/turf';
-	import { cableToMeters, kilometerToMeters, mileToMeters } from '$lib/constants.js';
+	import { cableToMeters, kilometerToMeters, mileToMeters } from '#lib/constants.js';
 	import { isMilesUnit, mapIsLoaded } from '../map-values.store.js';
 
 	let { map }: { map: Map | undefined } = $props();

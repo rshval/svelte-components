@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { type Snippet } from 'svelte';
-	import { createId } from '$lib/helpers/id.js';
+	import { createId } from '#lib/helpers/id.js';
 	let {
 		value = $bindable(),
 		class: className,

@@ -1,5 +1,5 @@
 import delay from 'delay';
-import { setHtmlClassList } from '$lib/helpers/functions.js';
+import { setHtmlClassList } from '#lib/helpers/functions.js';
 import { writable } from 'svelte/store';
 
 export const noScrollApp = writable<boolean>(false);

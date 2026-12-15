@@ -2,10 +2,10 @@
 	import type { Map as MapType, MapMouseEvent, MapTouchEvent } from 'mapbox-gl';
 	import { onMount } from 'svelte';
 	import mapStylesList from './map-styles-list.js';
-	import { geolocationStore } from '$lib/stores/plugins/geolocation.store.js';
-	import darkModeStore from '$lib/components/theme/dark-mode.store.js';
-	import { storageGet } from '$lib/plugins/storage.js';
-	import { defaultInitialCenter } from '$lib/constants.js';
+	import { geolocationStore } from '#lib/stores/plugins/geolocation.store.js';
+	import darkModeStore from '#lib/components/theme/dark-mode.store.js';
+	import { storageGet } from '#lib/plugins/storage.js';
+	import { defaultInitialCenter } from '#lib/constants.js';
 
 	import {
 		UiMap,

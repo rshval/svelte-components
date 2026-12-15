@@ -1,7 +1,7 @@
 <script lang="ts">
 	import IconEye from '@tabler/icons-svelte-runes/icons/eye';
 	import IconEyeOff from '@tabler/icons-svelte-runes/icons/eye-off';
-	import { createId } from '$lib/helpers/id.js';
+	import { createId } from '#lib/helpers/id.js';
 	import type { InputFieldProps } from './InputField.types.js';
 
 	let {

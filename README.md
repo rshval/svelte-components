@@ -50,6 +50,8 @@ Also make sure your project has compatible library dependencies installed:
 - `svelte`, `@sveltejs/kit`, `@tiptap/*` — peer dependencies that must stay compatible in consumer apps.
 - `html-to-image` and `svelte-gestures` — runtime dependencies used by `SwipeNavigation`.
 
+Supported framework versions: Svelte `^5.56.4`, SvelteKit `^2.70.2` and `^3.5.2`.
+
 ### Styling requirements (Tailwind + DaisyUI)
 
 This library currently relies on utility and component classes from **Tailwind CSS 4** and **DaisyUI 5** (for example `btn`, `btn-primary`, `input`, `drawer`, `modal`).

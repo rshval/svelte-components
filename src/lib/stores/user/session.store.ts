@@ -1,5 +1,5 @@
 import { get, writable } from 'svelte/store';
-import { storageGet, storageSet, storageRemove } from '$lib/plugins/storage.js';
+import { storageGet, storageSet, storageRemove } from '#lib/plugins/storage.js';
 import type { GetResult } from '@capacitor/preferences';
 
 const session = writable<Stores.Session | null | undefined>(undefined);

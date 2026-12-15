@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { animationDuration } from '$lib/constants.js';
+	import { animationDuration } from '#lib/constants.js';
 	import { fly } from 'svelte/transition';
 	import { type Snippet } from 'svelte';
 	const {

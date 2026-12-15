@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { fly, fade } from 'svelte/transition';
 	import { onMount } from 'svelte';
-	import { clickOutside } from '$lib/helpers/events.js';
-	import Loader from '$lib/components/Loader.svelte';
-	import api from '$lib/plugins/api.js';
-	import { animationDuration } from '$lib/constants.js';
+	import { clickOutside } from '#lib/helpers/events.js';
+	import Loader from '#lib/components/Loader.svelte';
+	import api from '#lib/plugins/api.js';
+	import { animationDuration } from '#lib/constants.js';
 
 	import IconPhoto from '@tabler/icons-svelte-runes/icons/photo';
 	import IconPhotoX from '@tabler/icons-svelte-runes/icons/photo-x';

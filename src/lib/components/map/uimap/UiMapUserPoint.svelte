@@ -2,9 +2,9 @@
 	import { fade } from 'svelte/transition';
 	import { onMount, onDestroy } from 'svelte';
 	import type { LngLatLike, Map } from 'mapbox-gl';
-	import { animationDuration } from '$lib/constants.js';
+	import { animationDuration } from '#lib/constants.js';
 	import UiMapPointDetail from './UiMapPointDetail.svelte';
-	import { geolocationStore } from '$lib/stores/plugins/geolocation.store.js';
+	import { geolocationStore } from '#lib/stores/plugins/geolocation.store.js';
 	import { mapPitchValue } from '../map-values.store.js';
 	import IconUser from '@tabler/icons-svelte-runes/icons/user';
 

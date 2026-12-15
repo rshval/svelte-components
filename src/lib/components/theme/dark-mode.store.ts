@@ -1,5 +1,5 @@
 import { get, writable } from 'svelte/store';
-import { storageGet, storageSet } from '$lib/plugins/storage.js';
+import { storageGet, storageSet } from '#lib/plugins/storage.js';
 import type { GetResult } from '@capacitor/preferences';
 
 const themes = writable<string[]>([]);

@@ -3,10 +3,12 @@
 
 	import { SWIPE_NAVIGATION_CONTEXT, type SwipeNavigationApi } from './context.js';
 
-	let { text = 'Назад', class: className = '' } = $props<{
+	type Props = {
 		text?: string;
 		class?: string;
-	}>();
+	};
+
+	let { text = 'Назад', class: className = '' }: Props = $props();
 
 	const navigation = getContext<SwipeNavigationApi>(SWIPE_NAVIGATION_CONTEXT);
 

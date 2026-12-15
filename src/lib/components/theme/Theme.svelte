@@ -3,7 +3,7 @@
 	import type { Snippet } from 'svelte';
 	import { onMount } from 'svelte';
 	import { BROWSER } from 'esm-env';
-	import { initDeviceInfo } from '$lib/stores/plugins/device-info.store.js';
+	import { initDeviceInfo } from '#lib/stores/plugins/device-info.store.js';
 	import darkModeStore from './dark-mode.store.js';
 
 	let {

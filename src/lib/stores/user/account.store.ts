@@ -1,5 +1,5 @@
 import { get, writable } from 'svelte/store';
-import api from '$lib/plugins/api.js';
+import api from '#lib/plugins/api.js';
 import { sessionStore } from './session.store.js';
 
 const account = writable<Models.User | null | undefined>(undefined);

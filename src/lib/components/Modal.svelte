@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { clickOutside } from '$lib/helpers/events.js';
-	import { createId } from '$lib/helpers/id.js';
+	import { clickOutside } from '#lib/helpers/events.js';
+	import { createId } from '#lib/helpers/id.js';
 	import type { ModalProps } from './Modal.types.js';
 
 	let {

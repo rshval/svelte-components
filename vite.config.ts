@@ -4,6 +4,8 @@ import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 import { chromium } from 'playwright';
 import { sveltekit } from '@sveltejs/kit/vite';
+import adapter from '@sveltejs/adapter-auto';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 const browserTestsRequested = process.env.VITEST_BROWSER === '1';
 const browserExecutablePath = chromium.executablePath();
@@ -20,7 +22,14 @@ if (!enableBrowserTests && process.env.VITEST_BROWSER_SKIP_NOTICE !== '1') {
 const browserInstances = [{ browser: 'chromium' as const, headless: true }];
 
 export default defineConfig({
-	plugins: [tailwindcss(), sveltekit()],
+	plugins: [
+		tailwindcss(),
+		sveltekit({
+			adapter: adapter(),
+			preprocess: vitePreprocess(),
+			compilerOptions: { runes: true }
+		})
+	],
 	test: {
 		expect: { requireAssertions: true },
 		projects: [

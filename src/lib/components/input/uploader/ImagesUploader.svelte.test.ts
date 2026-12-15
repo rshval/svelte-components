@@ -2,9 +2,9 @@ import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
 import ImagesUploader from './ImagesUploader.svelte';
-import api from '$lib/plugins/api.js';
+import api from '#lib/plugins/api.js';
 
-vi.mock('$lib/plugins/api.js', () => ({
+vi.mock('#lib/plugins/api.js', () => ({
 	default: {
 		post: vi.fn(),
 		del: vi.fn()

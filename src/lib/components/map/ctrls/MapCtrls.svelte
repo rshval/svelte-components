@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
-	import { animationDuration } from '$lib/constants.js';
+	import { animationDuration } from '#lib/constants.js';
 	import type { Map } from 'mapbox-gl';
 
-	import { deviceInfoStore } from '$lib/stores/plugins/device-info.store.js';
-	import { geolocationStore } from '$lib/stores/plugins/geolocation.store.js';
+	import { deviceInfoStore } from '#lib/stores/plugins/device-info.store.js';
+	import { geolocationStore } from '#lib/stores/plugins/geolocation.store.js';
 
 	import IconPlus from '@tabler/icons-svelte-runes/icons/plus';
 	import IconMinus from '@tabler/icons-svelte-runes/icons/minus';
 	import IconLocation from '@tabler/icons-svelte-runes/icons/location';
-	import Button from '$lib/components/Button.svelte';
+	import Button from '#lib/components/Button.svelte';
 
 	import { mapPitchValue } from '../map-values.store.js';
 	import { getGeolocation } from '../map-functions.js';

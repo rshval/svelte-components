@@ -1,4 +1,4 @@
-import geolocationStore, { geolocationIsWatched } from '$lib/stores/plugins/geolocation.store.js';
+import geolocationStore, { geolocationIsWatched } from '#lib/stores/plugins/geolocation.store.js';
 import delay from 'delay';
 import { get } from 'svelte/store';
 

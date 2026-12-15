@@ -2,3 +2,5 @@
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+# Local AylinPort operation and validation artifacts
+.aylinport/

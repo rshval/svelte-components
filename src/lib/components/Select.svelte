@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { createId } from '$lib/helpers/id.js';
+	import { createId } from '#lib/helpers/id.js';
 
 	let {
 		label = '',
