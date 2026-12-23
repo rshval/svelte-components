@@ -37,7 +37,7 @@ const normalizePackageName = (specifier) => {
 	return specifier.split('/')[0];
 };
 
-const internalPrefixes = ['.', '$lib', '$app', 'svelte', 'node:'];
+const internalPrefixes = ['.', '#lib', '$lib', '$app', 'svelte', 'node:'];
 const imported = new Map();
 
 walk(srcRoot);

@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { TelInput, normalizedCountries } from './index.js';
+	import TelInput from './InputTextIndex.svelte';
+	import { normalizedCountries } from './assets/index.js';
 	import type { DetailedValue, E164Number, CountryCode, TelInputOptions } from './types/index.js';
 
 	let {

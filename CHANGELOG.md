@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.11
+
+### Patch Changes
+
+- Avoid a circular barrel import in the phone input component.
+
 ## 1.4.10
 
 ### Patch Changes

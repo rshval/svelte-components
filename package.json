@@ -1,6 +1,6 @@
 {
 	"name": "@rshval/svelte-components",
-	"version": "1.4.10",
+	"version": "1.4.11",
 	"scripts": {
 		"dev": "pnpm run prepack && vite dev",
 		"build": "pnpm run prepack && vite build",
@@ -14,7 +14,7 @@
 		"lint": "prettier --check . && eslint .",
 		"test:unit": "pnpm run prepack && vitest",
 		"test:browser": "node ./scripts/run-vitest-browser.mjs --run",
-		"test": "pnpm run test:unit --run",
+		"test": "pnpm run prepack && vitest run --project server --maxWorkers=1",
 		"check:deps": "node ./scripts/check-import-deps.mjs",
 		"storybook": "storybook dev -p 6006 --ci --disable-telemetry",
 		"build-storybook": "storybook build --disable-telemetry",
