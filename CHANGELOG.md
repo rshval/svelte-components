@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.15
+
+### Patch Changes
+
+- Defer the theme store's Preferences dependency to its async operations.
+
 ## 1.4.14
 
 ### Patch Changes

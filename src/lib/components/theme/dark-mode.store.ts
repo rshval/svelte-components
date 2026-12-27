@@ -1,5 +1,4 @@
 import { get, writable } from 'svelte/store';
-import { Preferences } from '@capacitor/preferences';
 import type { GetResult } from '@capacitor/preferences';
 
 const themes = writable<string[]>([]);
@@ -7,6 +6,12 @@ const darkMode = writable<boolean | undefined>();
 let mediaQuery: MediaQueryList | null = null;
 let systemThemeListener: ((event: MediaQueryListEvent) => void) | null = null;
 let hasUserPreference = false;
+let preferencesModule: Promise<typeof import('@capacitor/preferences')> | null = null;
+
+function getPreferencesModule() {
+	preferencesModule ??= import('@capacitor/preferences');
+	return preferencesModule;
+}
 
 function applyTheme(val: boolean) {
 	if (get(themes)?.length > 1) {
@@ -57,6 +62,7 @@ const darkModeStore = {
 	initDarkMode: async (arr: string[]) => {
 		themes.set(arr);
 
+		const { Preferences } = await getPreferencesModule();
 		const storageDarkMode: GetResult | null = await Preferences.get({ key: 'darkMode' }).catch(
 			() => null
 		);
@@ -85,6 +91,7 @@ const darkModeStore = {
 	setDarkMode: async (val: boolean) => {
 		hasUserPreference = true;
 		removeSystemThemeWatcher();
+		const { Preferences } = await getPreferencesModule();
 		await Preferences.set({ key: 'darkMode', value: String(val) }).catch(() => undefined);
 		darkMode.set(val);
 		applyTheme(val);
