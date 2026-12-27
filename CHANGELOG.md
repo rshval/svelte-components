@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.17
+
+### Patch Changes
+
+- Declare the Svelte condition and validate artifacts for the theme subpath export.
+
 ## 1.4.16
 
 ### Patch Changes

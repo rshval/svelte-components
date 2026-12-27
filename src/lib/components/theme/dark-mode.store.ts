@@ -62,10 +62,13 @@ const darkModeStore = {
 	initDarkMode: async (arr: string[]) => {
 		themes.set(arr);
 
-		const { Preferences } = await getPreferencesModule();
-		const storageDarkMode: GetResult | null = await Preferences.get({ key: 'darkMode' }).catch(
-			() => null
-		);
+		let storageDarkMode: GetResult | null = null;
+		try {
+			const { Preferences } = await getPreferencesModule();
+			storageDarkMode = await Preferences.get({ key: 'darkMode' }).catch(() => null);
+		} catch {
+			storageDarkMode = null;
+		}
 		const result = parseDarkMode(storageDarkMode?.value);
 		hasUserPreference = result !== null;
 
@@ -91,8 +94,12 @@ const darkModeStore = {
 	setDarkMode: async (val: boolean) => {
 		hasUserPreference = true;
 		removeSystemThemeWatcher();
-		const { Preferences } = await getPreferencesModule();
-		await Preferences.set({ key: 'darkMode', value: String(val) }).catch(() => undefined);
+		try {
+			const { Preferences } = await getPreferencesModule();
+			await Preferences.set({ key: 'darkMode', value: String(val) }).catch(() => undefined);
+		} catch {
+			// Theme state remains usable when persistent storage is unavailable.
+		}
 		darkMode.set(val);
 		applyTheme(val);
 	}

@@ -4,6 +4,8 @@ import { resolve } from 'node:path';
 const requiredDistFiles = [
 	'dist/index.js',
 	'dist/index.d.ts',
+	'dist/components/theme/index.js',
+	'dist/components/theme/index.d.ts',
 	'dist/helpers/index.js',
 	'dist/helpers/index.d.ts',
 	'dist/plugins/index.js',

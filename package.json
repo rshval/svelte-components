@@ -1,6 +1,6 @@
 {
 	"name": "@rshval/svelte-components",
-	"version": "1.4.16",
+	"version": "1.4.17",
 	"scripts": {
 		"dev": "pnpm run prepack && vite dev",
 		"build": "pnpm run prepack && vite build",
@@ -64,6 +64,7 @@
 		},
 		"./theme": {
 			"types": "./dist/components/theme/index.d.ts",
+			"svelte": "./dist/components/theme/index.js",
 			"default": "./dist/components/theme/index.js"
 		},
 		"./stores": {
