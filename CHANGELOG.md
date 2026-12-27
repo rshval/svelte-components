@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.13
+
+### Patch Changes
+
+- Avoid a theme and storage entry chunk cycle in Vite consumers.
+
 ## 1.4.12
 
 ### Patch Changes
