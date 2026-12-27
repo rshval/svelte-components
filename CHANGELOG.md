@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.16
+
+### Patch Changes
+
+- Expose theme utilities through a dedicated package subpath for consumers.
+
 ## 1.4.15
 
 ### Patch Changes
