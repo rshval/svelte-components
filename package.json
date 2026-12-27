@@ -1,6 +1,6 @@
 {
 	"name": "@rshval/svelte-components",
-	"version": "1.4.13",
+	"version": "1.4.14",
 	"scripts": {
 		"dev": "pnpm run prepack && vite dev",
 		"build": "pnpm run prepack && vite build",

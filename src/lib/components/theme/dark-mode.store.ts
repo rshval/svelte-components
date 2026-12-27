@@ -1,5 +1,5 @@
 import { get, writable } from 'svelte/store';
-import { storageGet, storageSet } from '../../internal/storage.js';
+import { Preferences } from '@capacitor/preferences';
 import type { GetResult } from '@capacitor/preferences';
 
 const themes = writable<string[]>([]);
@@ -57,7 +57,9 @@ const darkModeStore = {
 	initDarkMode: async (arr: string[]) => {
 		themes.set(arr);
 
-		const storageDarkMode: GetResult | null = await storageGet('darkMode');
+		const storageDarkMode: GetResult | null = await Preferences.get({ key: 'darkMode' }).catch(
+			() => null
+		);
 		const result = parseDarkMode(storageDarkMode?.value);
 		hasUserPreference = result !== null;
 
@@ -83,7 +85,7 @@ const darkModeStore = {
 	setDarkMode: async (val: boolean) => {
 		hasUserPreference = true;
 		removeSystemThemeWatcher();
-		await storageSet('darkMode', String(val));
+		await Preferences.set({ key: 'darkMode', value: String(val) }).catch(() => undefined);
 		darkMode.set(val);
 		applyTheme(val);
 	}

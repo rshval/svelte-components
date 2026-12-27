@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.14
+
+### Patch Changes
+
+- Remove the theme store's internal storage module edge from consumer chunks.
+
 ## 1.4.13
 
 ### Patch Changes
