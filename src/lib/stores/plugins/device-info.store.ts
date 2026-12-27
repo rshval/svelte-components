@@ -1,7 +1,7 @@
 import { writable } from 'svelte/store';
 import { Device } from '@capacitor/device';
 import type { GetResult } from '@capacitor/preferences';
-import { storageGet, storageSet } from '#lib/plugins/storage.js';
+import { storageGet, storageSet } from '../../plugins/storage.js';
 import { setHtmlClassList } from '#lib/helpers/functions.js';
 
 export const deviceInfoStore = writable<Plugins.DeviceInfo | null>(null);

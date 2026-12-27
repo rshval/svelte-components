@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.12
+
+### Patch Changes
+
+- Fix an internal barrel import cycle in storage consumers.
+
 ## 1.4.11
 
 ### Patch Changes
